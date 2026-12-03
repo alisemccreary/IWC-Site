@@ -1,6 +1,6 @@
 .DS_Store
 frames/
-_build/
+__pycache__/
 *.before-*
 intro-*.html
 intro-comparison.jpg

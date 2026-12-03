@@ -1,0 +1,169 @@
+
+<!-- Pattern: iwc/hero -->
+<section class="hero" data-pattern="iwc/hero" aria-labelledby="h1">
+  <div class="hero-media hero-media-rig" id="heroMedia">
+    <!-- In WordPress this pattern takes the truck figure, built from figures/rolloff. The pointer swings the hook arm. -->
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-rig" id="heroRig"><iframe src="rolloff-card.html?tour=loop&amp;v=9" title="" aria-hidden="true" tabindex="-1" loading="eager"></iframe><span class="rig-hint" aria-hidden="true">Drag the truck</span></div>
+    <div class="dim" id="heroDim"></div>
+  </div>
+  <p class="sr-only">Animation: a hook-lift truck picks up an open-top container full of trash bags from the ground behind it and rolls it up onto its frame. Moving the pointer across the page, or dragging a finger across the truck, swings the hook arm.</p>
+  <button class="pause" id="pauseBtn" type="button" aria-label="Pause truck animation">&#10074;&#10074;</button>
+
+  <div class="wrap hero-copy">
+    <p class="hero-tag">Waste management for LTL carriers · Est. 2013</p>
+    <h1 id="h1" data-type>Stop wasting. Start saving.</h1>
+    <p class="hero-sub" data-anim="fade-up" data-delay="1300">Integrated Waste Consulting manages waste services, audits invoices and rents compactors for LTL trucking terminals, coast to coast.</p>
+    <div class="ctas" data-anim="fade-up" data-delay="1400">
+      <a class="btn" href="contact-us.html">Get a savings review</a>
+      <a class="btn btn-line" href="waste-management.html">Manage your waste services</a>
+    </div>
+  </div>
+
+  <div class="notch" aria-label="IWC at a glance">
+    <div class="stat"><div class="num">2013</div><div class="lbl">Year established</div></div>
+    <div class="stat"><div class="num" data-count="500" data-count-suffix="+">500+</div><div class="lbl">Clients served</div></div>
+    <div class="stat"><div class="num" data-count="50" data-count-suffix="+">50+</div><div class="lbl">Years combined experience</div></div>
+    <div class="stat"><div class="num words">Coast to coast</div><div class="lbl">Coverage</div></div>
+  </div>
+</section>
+
+<!-- Pattern: iwc/mission -->
+<section class="paper" data-pattern="iwc/mission" aria-labelledby="mis-h">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow" data-anim="fade-up">Our mission</p>
+      <h2 class="h2" id="mis-h" data-anim="fade-up">Take control of your waste management.</h2>
+    </div>
+    <div class="prose" data-anim="fade-up" style="margin-top:12px">
+      <p>At Integrated Waste Consulting, we empower businesses of all sizes to take control of their waste management. Through excellent customer service and strategic consulting, we help our clients save money with tailored solutions and the right equipment at every location.</p>
+      <p>We specialize in LTL trucking terminals. One point of contact handles the haulers, the invoices and the compactors for every terminal you run.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pattern: iwc/services (4 cards, one per page) -->
+<section id="services" data-pattern="iwc/services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="head-split">
+      <div>
+        <p class="eyebrow" data-anim="fade-up">What we do</p>
+        <h2 class="h2" id="svc-h" data-anim="fade-up">Services to meet your needs.</h2>
+      </div>
+      <p class="lede" data-anim="fade-up">Our team of experts is here to help you find the waste solutions that save you money and reduce your environmental impact. <a href="services.html">See all services</a>.</p>
+    </div>
+{{SERVICES}}
+  </div>
+</section>
+
+<!-- Pattern: iwc/ltl-services -->
+<section class="paper" id="ltl" data-pattern="iwc/ltl-services" aria-labelledby="ltl-h">
+  <div class="wrap">
+    <div class="head-split">
+      <div>
+        <p class="eyebrow" data-anim="fade-up">LTL services</p>
+        <h2 class="h2" id="ltl-h" data-anim="fade-up">Built for LTL trucking terminals.</h2>
+      </div>
+      <p class="lede" data-anim="fade-up">We collaborate with your team to develop custom-tailored waste reduction and sustainability strategies that align with your business goals. Our solutions are practical, cost-effective and environmentally responsible.</p>
+    </div>
+{{STEPS}}
+    <div class="related" data-anim="fade-up">
+      <a href="waste-management.html">How waste management works</a>
+      <a href="consulting.html">What consulting includes</a>
+    </div>
+  </div>
+</section>
+
+<!-- Custom block: iwc/savings-calculator. Rent, ratio and slider ranges are block settings. -->
+{{CALC}}
+
+<!-- Pattern: iwc/equipment-feature -->
+<section data-pattern="iwc/equipment-feature" aria-labelledby="eq-h">
+  <div class="wrap">
+    <div class="eq-head">
+      <div>
+        <p class="eyebrow" data-anim="fade-up">Equipment rentals and sales</p>
+        <h2 class="h2" id="eq-h" data-anim="fade-up">Equipment tailored to your needs.</h2>
+        <p class="lede" data-anim="fade-up">Compactors, roll-offs, balers and more. Rent or buy, delivered and maintained by IWC.</p>
+      </div>
+      <a class="tlink" href="equipment-rentals.html" data-anim="fade-up">See all 9 types</a>
+    </div>
+    <div class="grid-3" data-anim="stagger" data-step="80">
+      <article class="card feature">
+        <div class="media"><img src="assets/equip-self-contained.jpg" alt="Self-contained compactor at a loading dock" loading="lazy"><span class="pill top">Rent or buy</span></div>
+        <div class="card-b">
+          <h3>Self-contained compactors</h3>
+          <p>A sealed unit for mixed and wet trash. The compactor and container travel together.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="media"><img src="assets/equip-stationary.jpg" alt="Stationary compactor with a detachable container" loading="lazy"><span class="pill top">Rent or buy</span></div>
+        <div class="card-b">
+          <h3>Stationary compactors</h3>
+          <p>Heavy compaction for dry trash, cardboard and pallets, paired with a detachable container.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="media"><video data-loop muted loop playsinline preload="metadata" poster="assets/clip-loader-rolloff-poster.jpg" aria-label="A wheel loader setting an open top roll-off container"><source src="assets/clip-loader-rolloff.mp4" type="video/mp4"></video><span class="pill top">Rent or buy</span></div>
+        <div class="card-b">
+          <h3>Open top roll-offs and covers</h3>
+          <p>For bulky items, cleanouts and projects. Covers keep rain out.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{{TRAINING}}
+
+<!-- Pattern: iwc/proof + iwc/testimonial (testimonial hidden until a client approves it) -->
+<section class="navy" data-pattern="iwc/proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <p class="eyebrow" data-anim="fade-up">Our clients</p>
+    <h2 class="h2" id="proof-h" data-anim="fade-up">North, south, east or west. We have you covered coast to coast.</h2>
+    <div class="proof" data-anim="stagger" data-step="90">
+      <div><div class="big"><em>1</em> contact</div><p>For every terminal and every hauler.</p></div>
+      <div><div class="big">500<em>+</em></div><p>Clients served since 2013.</p></div>
+      <div><div class="big">4<em>:</em>1</div><p>One compactor haul can replace 4 to 5 open top hauls.</p></div>
+      <div><div class="big">50<em>+</em></div><p>Years of combined experience.</p></div>
+    </div>
+    <figure class="testi ph" data-anim="fade-up">
+      <span class="ph-tag">Pending: Kelley checking</span>
+      <div class="mark" aria-hidden="true">“</div>
+      <div>
+        <blockquote><p>Client quote goes here. IWC does not name clients on the site, so the quote would be credited by role only.</p></blockquote>
+        <figcaption class="who"><b>Terminal Manager</b>National LTL carrier</figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Pattern: iwc/family -->
+<section data-pattern="iwc/family" aria-labelledby="fam-h">
+  <div class="wrap fam-grid">
+    <div class="framed" data-anim="fade-up">
+      <img src="assets/sign.jpg" alt="The IWC sign outside the office at 607A Highway 4 West in Booneville, Mississippi" loading="lazy">
+      <span class="ph-tag">Team photo from Laura Beth coming</span>
+    </div>
+    <div class="fam-copy">
+      <p class="eyebrow" data-anim="fade-up">Who we are</p>
+      <h2 class="h2" id="fam-h" data-anim="fade-up">About Integrated Waste Consulting.</h2>
+      <p class="lede" data-anim="fade-up">Integrated Waste Consulting has been helping companies save money on waste services since 2013. We are a family-owned company committed to high-quality waste management solutions that are both efficient and sustainable.</p>
+      <div class="people" data-anim="stagger">
+        <div class="person">
+          <img src="assets/larry.jpg" alt="Larry Nesler">
+          <div><h3>Larry Nesler</h3><p class="role">Founder and President</p></div>
+        </div>
+        <div class="person">
+          <div class="face-ph">Headshot<br>coming</div>
+          <div><h3>Tyler Moore</h3><p class="role">Vice President of Operations</p></div>
+        </div>
+      </div>
+      <a class="tlink" href="about.html" style="margin-top:28px" data-anim="fade-up">About IWC</a>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Integrated Waste Consulting","alternateName":"IWC","url":"https://iwcwaste.com","telephone":"+1-662-416-4888","email":"info@iwcwaste.com","foundingDate":"2013","address":{"@type":"PostalAddress","streetAddress":"607A Highway 4 W","addressLocality":"Booneville","addressRegion":"MS","postalCode":"38829","addressCountry":"US"},"openingHours":"Mo-Fr 08:00-17:00","areaServed":"US","sameAs":["https://www.linkedin.com/company/integrated-waste-consulting","https://www.facebook.com/profile.php?id=100095517035050"]}
+</script>

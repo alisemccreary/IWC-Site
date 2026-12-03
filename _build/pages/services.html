@@ -1,0 +1,32 @@
+
+<!-- Pattern: iwc/page-hero (slim). Keeps the current /services URL as a hub for the four service pages. -->
+<section class="page-hero slim" data-pattern="iwc/page-hero" aria-labelledby="h1">
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      <ol class="crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Services</li></ol>
+      <h1 id="h1">Services to meet your needs.</h1>
+      <p class="lede">Our team of experts is here to help you find the waste solutions that save you money and reduce your environmental impact. Let us help you find the right waste services and equipment for your business.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pattern: iwc/services -->
+<section class="tight" data-pattern="iwc/services" aria-label="Our services">
+  <div class="wrap">
+{{SERVICES}}
+  </div>
+</section>
+
+<!-- Pattern: iwc/ltl-services -->
+<section class="paper" data-pattern="iwc/ltl-services" aria-labelledby="ltl-h">
+  <div class="wrap">
+    <div class="head-split">
+      <div>
+        <p class="eyebrow" data-anim="fade-up">LTL services</p>
+        <h2 class="h2" id="ltl-h" data-anim="fade-up">How we work with your terminals.</h2>
+      </div>
+      <p class="lede" data-anim="fade-up">We collaborate with your team to develop custom-tailored waste reduction and sustainability strategies that align with your business goals.</p>
+    </div>
+{{STEPS}}
+  </div>
+</section>

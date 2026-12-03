@@ -1,0 +1,52 @@
+<section class="ink" id="savings" data-pattern="iwc/savings-calculator" aria-labelledby="save-h">
+  <div class="wrap save-grid">
+    <div>
+      <p class="eyebrow" data-anim="fade-up">Savings estimate</p>
+      <h2 class="h2" id="save-h" data-anim="fade-up">Fewer pickups. Lower bills.</h2>
+      <p class="lede" data-anim="fade-up">Most terminals pay for every pull. A compactor packs the same trash tighter, so the hauler comes less often. Move the sliders to compare.</p>
+      <ul class="save-points" data-anim="stagger">
+        <li>Busy terminals see the biggest drop</li>
+        <li>One rental covers install and service</li>
+        <li>Free invoice review before you commit</li>
+      </ul>
+    </div>
+
+    <form class="calc" id="calc" onsubmit="return false" data-anim="fade-up" aria-labelledby="calc-h">
+      <h3 id="calc-h">How many pickups could a compactor save you?</h3>
+      <div class="field">
+        <label for="pulls">Pickups a month today <output id="pullsOut" for="pulls">8</output></label>
+        <input type="range" id="pulls" min="1" max="30" step="1" value="8">
+        <p class="hint">How often the hauler empties your open top or dumpster.</p>
+      </div>
+      <div class="field">
+        <label for="cost">Cost per pickup <output id="costOut" for="cost">$200</output></label>
+        <input type="range" id="cost" min="100" max="500" step="25" value="200">
+        <p class="hint">IWC sees about $200 a haul on average.</p>
+      </div>
+      <div class="field">
+        <label for="terms">Terminals <output id="termsOut" for="terms">1</output></label>
+        <input type="range" id="terms" min="1" max="50" step="1" value="1">
+      </div>
+      <div class="compare" aria-live="polite">
+        <div class="side">
+          <div class="k">Today</div>
+          <div class="v" id="todayPulls">8</div>
+          <div class="c" id="todayCost">pickups</div>
+          <div class="ticks" id="todayTicks" aria-hidden="true"></div>
+        </div>
+        <div class="side win">
+          <div class="k">With a compactor</div>
+          <div class="v" id="compPulls">2</div>
+          <div class="c" id="compCost">pickups + rental</div>
+          <div class="ticks" id="compTicks" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="big" id="big">Save about $820 a month</div>
+        <p class="per" id="per">per terminal.</p>
+      </div>
+      <a class="btn" href="contact-us.html">Get a free savings review</a>
+      <p class="assume"><b>Estimate only.</b> One compactor haul replaces about 4 to 5 open top hauls, so this uses the low end (4). Same price per haul, plus a sample rental of $379 a month until IWC confirms its rate.</p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+
+<!-- Pattern: iwc/page-hero (slim) -->
+<section class="page-hero slim" data-pattern="iwc/page-hero" aria-labelledby="h1">
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      <ol class="crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Contact</li></ol>
+      <h1 id="h1">Get in touch.</h1>
+      <p class="lede">Questions or comments? We would love to hear from you. Fill out the form or give us a call at <a href="tel:+16624164888">662-416-4888</a> to learn more about our waste consulting and trash equipment rentals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pattern: iwc/contact (form block sends to info@iwcwaste.com) -->
+<section class="tight" data-pattern="iwc/contact" aria-label="Contact form and details">
+  <div class="wrap contact-grid">
+    <form class="form" id="contactForm" novalidate aria-labelledby="form-h">
+      <h2 class="h3" id="form-h">Send us a message</h2>
+      <div class="form-row">
+        <div class="f"><label for="fFirst">First name</label><input id="fFirst" name="first_name" autocomplete="given-name" required></div>
+        <div class="f"><label for="fLast">Last name</label><input id="fLast" name="last_name" autocomplete="family-name" required></div>
+      </div>
+      <div class="form-row">
+        <div class="f"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="form-row">
+        <div class="f"><label for="fCompany">Company <span>(optional)</span></label><input id="fCompany" name="company" autocomplete="organization"></div>
+        <div class="f"><label for="fNeed">I am interested in</label>
+          <select id="fNeed" name="interest"><option>A savings review</option><option>Waste management</option><option>Consulting</option><option>Equipment rental</option><option>Equipment purchase</option><option>Something else</option></select>
+        </div>
+      </div>
+      <div class="f"><label for="fMsg">Leave us a message</label><textarea id="fMsg" name="message"></textarea></div>
+      <div class="f"><label for="fFile">Recent waste invoice <span>(optional, PDF or photo, helps us evaluate your costs)</span></label><input id="fFile" name="invoice" type="file" accept=".pdf,image/*"></div>
+      <button class="btn" type="submit">Send message</button>
+      <p class="form-note">Goes to info@iwcwaste.com. A team member will be in touch soon.</p>
+      <p class="form-done" id="formDone" tabindex="-1">Mockup only: nothing was sent. On the live site this goes to info@iwcwaste.com.</p>
+    </form>
+
+    <aside class="info-card" aria-labelledby="info-h">
+      <h2 id="info-h">Corporate office</h2>
+      <ul class="info-list">
+        <li><span class="label">Address</span><p>607A Highway 4 West<br>Booneville, MS 38829</p></li>
+        <li><span class="label">Call</span><a href="tel:+16624164888">662-416-4888</a></li>
+        <li><span class="label">Email</span><a href="mailto:info@iwcwaste.com">info@iwcwaste.com</a></li>
+        <li><span class="label">Hours</span><p>Monday to Friday<br>8am to 5pm Central</p></li>
+        <li><span class="label">Socials</span><p><a href="https://www.facebook.com/profile.php?id=100095517035050" rel="noopener">Facebook</a><br><a href="https://www.linkedin.com/company/integrated-waste-consulting" rel="noopener">LinkedIn</a></p></li>
+      </ul>
+      <div class="info-photo"><video data-loop muted loop playsinline preload="metadata" poster="assets/clip-sign-truck-poster.jpg" aria-label="An IWC truck arriving at the office on Highway 4 West in Booneville, Mississippi"><source src="assets/clip-sign-truck-mobile.mp4" type="video/mp4"></video></div>
+    </aside>
+  </div>
+</section>
+
+<!-- Pattern: iwc/values (want more info) -->
+<section class="paper" data-pattern="iwc/values" aria-labelledby="next-h">
+  <div class="wrap">
+    <p class="eyebrow" data-anim="fade-up">Want more info?</p>
+    <h2 class="h2" id="next-h" data-anim="fade-up">Get started today.</h2>
+    <p class="lede" data-anim="fade-up" style="margin-top:14px;max-width:720px">If you are interested in Integrated Waste Consulting evaluating your current waste costs, complete the form above and a team member will be in touch soon.</p>
+    <div class="values" data-anim="stagger" data-step="90">
+      <div><p class="k">01</p><h3>Tell us about your terminals</h3><p>How many locations, and how often the hauler comes today.</p></div>
+      <div><p class="k">02</p><h3>We evaluate your current costs</h3><p>A thorough look at service, pickups and invoices at each terminal.</p></div>
+      <div><p class="k">03</p><h3>You get our recommendations</h3><p>Practical, cost-effective options, including the right equipment for each location.</p></div>
+    </div>
+  </div>
+</section>
