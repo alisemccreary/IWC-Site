@@ -570,3 +570,6 @@ footer h4 { font-size: 13px; }
 .rent-note .wrap { text-align: center; }
 .rent-note .lede { margin-left: auto; margin-right: auto; }
 .rent-note .ctas { justify-content: center; margin-top: 24px; }
+
+/* Phones: tighter header spacing so Kelley's logo keeps as much size as it can */
+@media (max-width: 520px) { .nav-in { gap: 10px; } .nav-r { gap: 8px; } .nav-r .btn-sm { padding: 10px 11px; } .menu-btn { padding: 8px 10px; } }

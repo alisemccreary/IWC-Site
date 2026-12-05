@@ -92,7 +92,7 @@ HEAD = """<!doctype html>
 <header class="nav" id="nav">
   <nav class="nav-in" aria-label="Main">
     <a class="brand" href="index.html" aria-label="Integrated Waste Consulting home">
-      <img class="logo" src="assets/logo/iwc-logo-on-dark.png" alt="IWC, Integrated Waste Consulting" width="191" height="60" decoding="async">
+      <img class="logo" src="assets/logo/iwc-logo-words-on-dark.png" alt="IWC, Integrated Waste Consulting" width="188" height="60" decoding="async">
     </a>
     <ul class="links" id="links">
 {links}
@@ -133,7 +133,7 @@ FOOT = """
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="Integrated Waste Consulting home">
-          <img class="logo" src="assets/logo/iwc-logo-on-dark.png" alt="IWC, Integrated Waste Consulting" width="255" height="80" loading="lazy">
+          <img class="logo" src="assets/logo/iwc-logo-words-on-dark.png" alt="IWC, Integrated Waste Consulting" width="251" height="80" loading="lazy">
         </a>
         <p class="one">Waste management, consulting and trash equipment rentals for LTL terminals, coast to coast. Family-owned since 2013.</p>
         <p class="one tagline">The Good Kind of Trash Talk!</p>
