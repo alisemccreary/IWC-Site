@@ -12,7 +12,7 @@ Every page of the current Wix site keeps its URL so no redirects are lost:
     Waste Management     /waste-management    waste-management.html   (Wix: /waste-management)
     Services (hub)       /services            services.html           (Wix: /services)
     Consulting           /consulting          consulting.html         (was a section of /services)
-    Equipment Rentals    /equipment-rentals   equipment-rentals.html  (Wix: /equipment-rentals)
+    (Equipment Rentals page removed Dec 2026 at the client's request; /equipment-rentals should 301 to /equipment-sales at launch)
     Equipment Sales      /equipment-sales     equipment-sales.html    (was a section of /services)
     About                /about               about.html              (new)
     Contact              /contact-us          contact-us.html         (Wix: /contact-us)
@@ -37,10 +37,7 @@ PAGES = [
      "desc": "Waste management, consulting, equipment rentals and equipment sales for LTL terminals. Find the waste solutions that save you money."},
     {"slug": "consulting", "file": "consulting.html", "nav": "consulting", "label": "Consulting",
      "title": "Waste Consulting and Invoice Auditing | IWC",
-     "desc": "Full-service waste consulting: invoice audit reporting, online reports, a client portal, property surveys and complete waste department management."},
-    {"slug": "equipment-rentals", "file": "equipment-rentals.html", "nav": "equipment", "label": "Equipment Rentals",
-     "title": "Compactor and Trash Equipment Rentals | IWC",
-     "desc": "Rent stationary, self-contained, pre-crusher and auger compactors, roll-offs, hoppers, balers, carts and dumpsters. Delivered and maintained by IWC."},
+     "desc": "Full-service waste consulting: invoice audit reporting, online and Excel reports, property surveys and complete waste department management."},
     {"slug": "equipment-sales", "file": "equipment-sales.html", "nav": "equipment", "label": "Equipment Sales",
      "title": "Waste Equipment Sales | IWC",
      "desc": "Buy compactors, roll-offs, hoppers, balers, recycling carts and front load dumpsters from Integrated Waste Consulting. Contact us for a quote."},
@@ -52,14 +49,14 @@ PAGES = [
      "desc": "Call 662-416-4888 or send the form. IWC, 607A Highway 4 W, Booneville, MS 38829. Monday to Friday, 8am to 5pm."},
 ]
 
-# Header nav. Equipment is a small dropdown so Rentals and Sales each keep a page.
+# Header nav. Equipment is a small dropdown: the Sales page and its training video.
+# The Rentals page was removed at Kelley's request (Nov 30 2026 edits).
 NAV = [
     ("waste-management", "waste-management.html", "Waste Management", None),
     ("consulting", "consulting.html", "Consulting", None),
-    ("equipment", "equipment-rentals.html", "Equipment", [
-        ("equipment-rentals.html", "Equipment Rentals"),
+    ("equipment", "equipment-sales.html", "Equipment", [
         ("equipment-sales.html", "Equipment Sales"),
-        ("equipment-rentals.html#training", "Compactor training video"),
+        ("equipment-sales.html#training", "Compactor Training Video"),
     ]),
     ("about", "about.html", "About", None),
     ("contact", "contact-us.html", "Contact", None),
@@ -85,7 +82,6 @@ HEAD = """<!doctype html>
 <link rel="preload" href="fonts/Strata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/motion.css?v={ver}">
 <link rel="stylesheet" href="css/site.css?v={ver}">
-<style>.brand .logo{{height:40px;width:auto;display:block}}footer .brand .logo{{height:48px}}</style>
 <script type="module" src="js/motion.js?v={ver}"></script>
 </head>
 <body>
@@ -96,7 +92,7 @@ HEAD = """<!doctype html>
 <header class="nav" id="nav">
   <nav class="nav-in" aria-label="Main">
     <a class="brand" href="index.html" aria-label="Integrated Waste Consulting home">
-      <img class="logo" src="assets/logo/iwc-logo-on-dark.png" alt="IWC, Integrated Waste Consulting" width="127" height="40" decoding="async">
+      <img class="logo" src="assets/logo/iwc-logo-on-dark.png" alt="IWC, Integrated Waste Consulting" width="191" height="60" decoding="async">
     </a>
     <ul class="links" id="links">
 {links}
@@ -137,7 +133,7 @@ FOOT = """
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="Integrated Waste Consulting home">
-          <img class="logo" src="assets/logo/iwc-logo-on-dark.png" alt="IWC, Integrated Waste Consulting" width="152" height="48" loading="lazy">
+          <img class="logo" src="assets/logo/iwc-logo-on-dark.png" alt="IWC, Integrated Waste Consulting" width="255" height="80" loading="lazy">
         </a>
         <p class="one">Waste management, consulting and trash equipment rentals for LTL terminals, coast to coast. Family-owned since 2013.</p>
         <p class="one tagline">The Good Kind of Trash Talk!</p>
@@ -157,7 +153,6 @@ FOOT = """
           <li><a href="services.html">All services</a></li>
           <li><a href="waste-management.html">Waste Management</a></li>
           <li><a href="consulting.html">Consulting</a></li>
-          <li><a href="equipment-rentals.html">Equipment Rentals</a></li>
           <li><a href="equipment-sales.html">Equipment Sales</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact-us.html">Contact</a></li>
@@ -180,7 +175,7 @@ FOOT = """
 </html>
 """
 
-OLD_FILES = ["ltl-waste-management.html", "equipment.html", "contact.html"]
+OLD_FILES = ["ltl-waste-management.html", "equipment.html", "contact.html", "equipment-rentals.html"]
 
 # A second copy of the site for comparing trucks: alisemccreary.github.io/IWC-Site/rope-truck/
 # Same pages, css and js as the main site. The hero truck is the <roll-off-truck> web component
@@ -223,10 +218,10 @@ def nav_html(active):
 def build():
     ROPE_DIR.mkdir(exist_ok=True)
     for old in OLD_FILES:
-        f = ROOT / old
-        if f.exists():
-            f.unlink()
-            print("removed", old)
+        for f in (ROOT / old, ROPE_DIR / old):
+            if f.exists():
+                f.unlink()
+                print("removed", f.relative_to(ROOT))
     partials = {part.stem: part.read_text() for part in (ROOT / "_build" / "partials").glob("*.html")}
     for p in PAGES:
         body = (PAGES_DIR / f'{p["slug"]}.html').read_text()

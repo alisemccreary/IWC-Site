@@ -188,9 +188,10 @@
       if (save > 0) {
         var each = r10(save), total = each * t;
         $('big').textContent = 'Save about ' + fmt(t > 1 ? total : each) + ' a month';
-        $('per').textContent = t > 1
-          ? ('across ' + t + ' terminals, about ' + fmt(each) + ' each, or ' + fmt(total * 12) + ' a year.')
-          : ('per terminal, or about ' + fmt(each * 12) + ' a year.');
+        // fmt() returns only $, digits and commas, so innerHTML is safe here
+        $('per').innerHTML = t > 1
+          ? ('across ' + t + ' terminals, about ' + fmt(each) + ' each, or <b class="yr">' + fmt(total * 12) + ' a year</b>')
+          : ('per terminal, or about <b class="yr">' + fmt(each * 12) + ' a year</b>');
       } else {
         $('big').textContent = 'Probably not at this volume';
         $('per').textContent = 'A compactor may not pay for itself here. IWC can check your actual invoices for free.';

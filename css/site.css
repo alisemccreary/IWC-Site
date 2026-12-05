@@ -26,7 +26,9 @@
   --head: "Strata", "Barlow Condensed", Impact, sans-serif;
   --body: "Beacon", Inter, system-ui, sans-serif;
   --shadow: 0 24px 48px -28px rgba(27,22,64,.45);
+  --nav-h: 92px; /* header height: 60px logo + 16px padding top and bottom */
 }
+@media (max-width: 520px) { :root { --nav-h: 74px; } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: var(--cream); color: var(--navy); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
@@ -36,7 +38,7 @@ a { color: inherit; text-decoration: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-section { padding: clamp(80px, 10vw, 128px) 0; scroll-margin-top: 72px; }
+section { padding: clamp(80px, 10vw, 128px) 0; scroll-margin-top: var(--nav-h); }
 .ink { background: var(--ink); color: #fff; }
 .navy { background: var(--navy); color: #fff; }
 .paper { background: var(--paper); }
@@ -82,9 +84,10 @@ section { padding: clamp(80px, 10vw, 128px) 0; scroll-margin-top: 72px; }
 .nav { position: sticky; top: 0; z-index: 30; background: transparent; transition: background .3s, box-shadow .3s; }
 .nav.solid { background: rgba(27,22,64,.97); box-shadow: 0 1px 0 var(--line-ink); }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px var(--gutter); max-width: 1400px; margin: 0 auto; color: #fff; }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand .logo { display: block; height: 40px; width: auto; }
-footer .brand .logo { height: 48px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.nav .brand .logo { max-width: 100%; object-fit: contain; object-position: left center; }
+.brand .logo { display: block; height: 60px; width: auto; }
+footer .brand .logo { height: 80px; }
 .brand-mark { width: 40px; height: 40px; border-radius: 8px; background: var(--green); color: var(--ink); display: grid; place-items: center; font-family: var(--head); font-weight: 900; font-size: 15px; letter-spacing: .02em; }
 .brand-name { font-family: var(--head); font-weight: 900; font-size: 22px; letter-spacing: .03em; line-height: 1; text-transform: uppercase; }
 .brand-name small { display: block; font-family: var(--body); font-weight: 600; font-size: 10px; letter-spacing: .14em; opacity: .75; margin-top: 4px; }
@@ -98,7 +101,7 @@ footer .brand .logo { height: 48px; }
 .menu-btn { display: none; background: none; border: 2px solid rgba(255,255,255,.6); color: #fff; font: 600 14px var(--body); padding: 8px 12px; border-radius: 6px; cursor: pointer; }
 
 /* Home opening (pattern: iwc/hero) */
-.hero { position: relative; background: var(--ink); color: #fff; min-height: calc(100svh - 35px); margin-top: -72px; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.hero { position: relative; background: var(--ink); color: #fff; min-height: calc(100svh - 35px); margin-top: calc(-1 * var(--nav-h)); padding: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
 .hero-media { position: absolute; inset: 0; transform-origin: 50% 0; will-change: transform; overflow: hidden; }
 .hero-media video, .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-media img { display: none; }
@@ -167,7 +170,7 @@ html.motion-off .rig-hint { display: none; }
 .lbl { font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); margin-top: 8px; padding-bottom: 14px; }
 
 /* Inner page hero (pattern: iwc/page-hero) */
-.page-hero { position: relative; background: var(--ink); color: #fff; margin-top: -72px; padding: 0; overflow: hidden; }
+.page-hero { position: relative; background: var(--ink); color: #fff; margin-top: calc(-1 * var(--nav-h)); padding: 0; overflow: hidden; }
 .page-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 90% at 0% 0%, rgba(101,172,65,.16), transparent 60%), radial-gradient(60% 80% at 100% 100%, rgba(46,36,96,.9), transparent 70%); pointer-events: none; }
 .ph-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: end; padding-top: 150px; }
 .ph-copy { padding-bottom: clamp(72px, 8vw, 112px); }
@@ -475,7 +478,7 @@ footer a:hover { color: #fff; }
 @media (max-width: 520px) {
   .foot-grid { grid-template-columns: 1fr; }
   .nav .brand-name { display: none; }
-  .brand .logo { height: 34px; }
+  .brand .logo { height: 40px; }
   .nav-r { gap: 10px; }
   .nav-r .btn-sm { white-space: nowrap; font-size: 13.5px; padding: 10px 12px; }
   .proof { grid-template-columns: 1fr; }
@@ -528,3 +531,42 @@ footer .tagline { font-family: var(--head); font-weight: 900; text-transform: up
   .sub-btn { display: none; }
 }
 @media (max-width: 560px) { .grid-4, .checklist { grid-template-columns: 1fr; } }
+
+/* Readability pass (Kelley's edits, Nov 30 2026): Larry found the body font small.
+   Raises the Beacon text sizes and darkens the gray a little. Headlines unchanged. */
+:root { --steel: #4C5158; }
+body { font-size: 19px; }
+.lede { font-size: clamp(19px, 1.7vw, 22px); }
+.hero-sub { font-size: clamp(20px, 1.8vw, 23px); }
+.label, .eyebrow { font-size: 14.5px; }
+.links, .nav-r { font-size: 16px; }
+.btn { font-size: 17px; }
+.btn-sm { font-size: 15px; }
+.crumbs { font-size: 14px; }
+.card p, .step p, .values p { font-size: 18px; }
+.card .tlink { font-size: 16.5px; }
+.card .n, .lbl, .role, .ph-chip span, .ratio .side-k { font-size: 13.5px; }
+.pill, .side .k { font-size: 12.5px; }
+.ideal { font-size: 16px; }
+.proof p, .result .per, .leader .bio { font-size: 17.5px; }
+.flow-box p, .testi .who { font-size: 17px; }
+.testi .who b { font-size: 18px; }
+.field label, .f label { font-size: 16.5px; }
+.f input, .f select, .f textarea { font-size: 17px; }
+.hint, .form-note { font-size: 14.5px; }
+.side .c { font-size: 15.5px; }
+.assume { font-size: 14px; }
+.bio-ph { font-size: 15.5px; }
+.info-list a, .info-list p { font-size: 18.5px; }
+.related a { font-size: 15.5px; }
+footer { font-size: 16.5px; }
+footer h4 { font-size: 13px; }
+.legal { font-size: 14px; }
+
+/* Calculator: the yearly savings reads as a second headline */
+.result .per .yr { display: block; margin-top: 8px; font-family: var(--head); font-weight: 900; text-transform: uppercase; font-size: clamp(26px, 2.6vw, 34px); line-height: 1; color: var(--navy); }
+
+/* Equipment Sales: "Not looking to buy?" note at the bottom */
+.rent-note .wrap { text-align: center; }
+.rent-note .lede { margin-left: auto; margin-right: auto; }
+.rent-note .ctas { justify-content: center; margin-top: 24px; }
